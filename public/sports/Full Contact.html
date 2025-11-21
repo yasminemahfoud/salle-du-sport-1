@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../Style.css" />
+  <title>Full Contact</title>
+ 
+</head>
+<body>
+  <nav>
+    <a href="../index.html">
+        <img src="../logo.jpg" alt="Logo du forum">
+      </a>
+    <span>منتدى أبطال الرحمة ساطيح</span><br>
+    <a href="../ajouter.html">Ajouter un membre</a>
+    <a href="../index.html">Page d'acceuil</a>
+    <a href="Musculation.html">Musculation</a>
+    <a href="Full Contact.html">Full Contact</a>
+    <a href="Gym.html">Gym</a>
+    <a href="Aerobic.html">Aerobic</a>
+    <a href="Taekwondo.html">Taekwondo</a>
+  </nav>
+
+  <h1>Les membres de Full Contact</h1>
+  <table id="table">
+    <thead>
+      <tr>
+        <th>Le nom complet</th>
+        <th>La date de naissance</th>
+        <th>Date de debut</th>
+        <th>Assurance</th>
+        <th>telephone</th>
+        <th>Tarif</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    fetch('/users/Full Contact')
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector('#table tbody');
+        const now = new Date();
+        let alerts = [];
+
+ 
+        data.sort((a, b) => new Date(b.date_naissance) - new Date(a.date_naissance));
+
+        data.forEach(user => {
+          const tr = document.createElement('tr');
+
+          const dernierPaiement = user.dernier_paiement ? new Date(user.dernier_paiement) : new Date("2000-01-01");
+          const diffJours = Math.floor((now - dernierPaiement) / (1000 * 60 * 60 * 24));
+
+          let statut = '✔';
+          if (diffJours > 30) {
+            statut = 'X';
+            tr.classList.add('notification');
+            alerts.push(user.nom);
+          } else if (diffJours >= 25) {
+            statut = ` باقي ${30 - diffJours} أيام`;
+          }
+
+          tr.innerHTML = `
+            <td>${user.nom}</td>
+            <td>${user.date_naissance}</td>
+            <td>${user.date_debut}</td>
+            <td>${user.assurance ? 'نعم' : 'لا'}</td>
+            <td>${user.telephone}</td>
+            <td>${user.prix} DH</td> <!-- Affichage du prix -->
+            <td>${statut}</td>
+            <td>
+              <button onclick="payer(${user.id})">✔ تم الأداء</button><br>
+              <button onclick="supprimer(${user.id})">حذف</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        if (alerts.length > 0) {
+          alert("! المستخدمون الذين تجاوزوا 30 يوماً بدون تجديد:\n" + alerts.join("\n"));
+        }
+      });
+
+    function payer(id) {
+      const today = new Date().toISOString().split('T')[0];
+      fetch(`/users/payer/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date_paiement: today })
+      })
+      .then(res => {
+        if (res.ok) {
+          alert(" تم تحديث الأداء بنجاح");
+          location.reload();
+        } else {
+          alert(" وقعت مشكلة فالتحديث");
+        }
+      });
+    }
+
+    function supprimer(id) {
+      if (confirm("هل تريد بالتأكيد حذف هذا المستخدم؟")) {
+        fetch('/supprimer', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id })
+        })
+        .then(() => location.reload())
+        .catch(err => console.error('Erreur:', err));
+      }
+    }
+  </script>
+
+</body>
+</html>
