@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
    <link rel="stylesheet" href="Style.css" />
   <title>إضافة منخرط</title>
-  <style>
-    
-  
-  </style>
 </head>
 <body>
   <nav>
-    <a href="index.html">
-        <img src="logo.jpg" alt="Logo du forum">
+    <a href="index.html" class="logo-link">
+     <img src="../logo.jpg" alt="Logo du forum">
+    <span>منتدى أبطال الرحمة ساطيح</span>
       </a>
-    <span>منتدى أبطال الرحمة ساطيح</span><br>
     <a href="../ajouter.html">Ajouter un membre</a>
     <a href="../index.html">Page d'acceuil</a>
     <a href="Musculation.html">Musculation</a>
@@ -23,15 +19,12 @@
     <a href="Aerobic.html">Aerobic</a>
     <a href="Taekwondo.html">Taekwondo</a>
   </nav>
-
+  <div class="card">
   <h1>Ajouter un nouveau membre</h1>
-
   <label>Le Nom complet :</label>
   <input type="text" id="nom" placeholder="Son nom complet"><br>
-
   <label>La Date de Naissance :</label>
   <input type="date" id="date_naissance" placeholder="La date de naissance"><br>
-
   <label>Le type du sport :</label>
   <select id="sport">
     <option value="Musculation">Musculation</option>
@@ -40,27 +33,20 @@
     <option value="Aerobic">Aerobic</option>
     <option value="Taekwondo">Taekwondo</option>
   </select><br>
-
   <label>La Date du première inscription :</label>
   <input type="date" id="date_debut"><br>
-
   <label>Dernier paiement :</label>
   <input type="date" id="dernier_paiement" placeholder="dernier_paiement"><br>
-
   <label>Assurance :</label>
   <select id="assurance">
     <option value="1">Assurance payée</option>
     <option value="0">Assurance non payée</option>
   </select><br>
-
   <label>Le Numéro Portable :</label>
   <input type="text" id="telephone" placeholder="Son Numéro"><br>
-
   <label>Prix de l'abonnement :</label>
   <input type="number" id="prix" placeholder="Ex: 150"><br>
-
-  <button onclick="ajouter()">Ajouter</button>
-
+  <button onclick="ajouter()">Ajouter</button></div>
   <script>
     function ajouter() {
       const nom = document.getElementById('nom').value;
@@ -71,12 +57,10 @@
       const assurance = document.getElementById('assurance').value;
       const telephone = document.getElementById('telephone').value;
       const prix = document.getElementById('prix').value;
-
       if (!/^0[5-7][0-9]{8}$/.test(telephone)) {
         alert("رقم الهاتف غير صالح. يجب أن يحتوي على 10 أرقام ويبدأ بـ 05 أو 06 أو 07");
         return;
       }
-
       fetch('/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

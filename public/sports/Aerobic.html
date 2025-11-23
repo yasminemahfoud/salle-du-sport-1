@@ -12,22 +12,18 @@
 </head>
 <body>
   <nav>
-
-      <a href="index.html" class="logo-link">
-    <img src="logo.jpg" alt="Logo du forum">
+  <a href="../index.html" class="logo-link">
+    <img src="../logo.jpg" alt="Logo du forum">
     <span>منتدى أبطال الرحمة ساطيح</span>
-      </a>
-    </div>
-  <a href="ajouter.html">Ajouter un membre</a>
-  <a href="index.html">Page d'acceuil</a>
-  <a href="sports/Musculation.html">Musculation</a>
-  <a href="sports/Full Contact.html">Full Contact</a>
-  <a href="sports/Gym.html">Gym</a>
-  <a href="sports/Aerobic.html">Aerobic</a>
-  <a href="sports/Taekwondo.html">Taekwondo</a>
+  </a>
+  <a href="../ajouter.html">Ajouter un membre</a>
+  <a href="../index.html">Page d'acceuil</a>
+  <a href="Musculation.html">Musculation</a>
+  <a href="Full Contact.html">Full Contact</a>
+  <a href="Gym.html">Gym</a>
+  <a href="Aerobic.html">Aerobic</a>
+  <a href="Taekwondo.html">Taekwondo</a>
 </nav>
-
-
   <h1>Les membres de Aerobic</h1>
   <table id="table">
     <thead>
@@ -62,7 +58,7 @@
           const dernierPaiement = user.dernier_paiement ? new Date(user.dernier_paiement) : new Date("2000-01-01");
           const diffJours = Math.floor((now - dernierPaiement) / (1000 * 60 * 60 * 24));
 
-          let statut = ' ✔';
+          let statut = '✔';
           if (diffJours > 30) {
             statut = 'X';
             tr.classList.add('notification');
@@ -80,7 +76,7 @@
             <td>${user.prix} DH</td> <!-- Affichage du prix -->
             <td>${statut}</td>
             <td>
-              <button onclick="payer(${user.id})">✔ تم الأداء</button><br>
+              <button onclick="payer(${user.id})">✔تم الأداء</button><br>
               <button onclick="supprimer(${user.id})">حذف</button>
             </td>
           `;

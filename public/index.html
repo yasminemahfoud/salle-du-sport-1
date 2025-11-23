@@ -4,24 +4,12 @@
   <meta charset="UTF-8">
   <link rel="stylesheet" href="Style.css" />
   <title>منتدى أبطال الرحمة ساطيح</title>
-  <style>
-   
-  </style>
 </head>
-
 <body>
    <nav>
-   
-  
       <a href="index.html" class="logo-link">
     <img src="logo.jpg" alt="Logo du forum">
-    <span>منتدى أبطال الرحمة ساطيح</span>
-</a>
-
-    </div>
-
-    
-  
+    <span>منتدى أبطال الرحمة ساطيح</span></a> </div>
   <a href="ajouter.html">Ajouter un membre</a>
   <a href="index.html">Page d'acceuil</a>
   <a href="sports/Musculation.html">Musculation</a>
@@ -30,80 +18,50 @@
   <a href="sports/Aerobic.html">Aerobic</a>
   <a href="sports/Taekwondo.html">Taekwondo</a>
 </nav>
-
-
 <div class="main-content">
-  <h1 style="font-family: 'Cairo', sans-serif; text-align: center;  font-size: 36px;">منتدى أبطال الرحمة ساطيح</h1>
-
- 
- 
-</div>
-
+  <h1>منتدى أبطال الرحمة ساطيح</h1></div>
 <div class="slider">
- 
     <div class="slides">
       <img class="slide" src="img1.webp" alt="image1">
       <h2>Bienvenue dans votre salle de sport</h2>
-      
       <img class="slide" src="img2.webp" alt="image2">
       <img class="slide" src="img3.webp" alt="image3">
-      <img class="slide" src="img4.webp" alt="image4">
-         
-            
-    
-    
+      <img class="slide" src="img4.webp" alt="image4">  
 </div>
-
-
   <button class="prev" onclick="prevSlide()">&#10094</button>
   <button class="next" onclick="nextSlide()">&#10095</button>
   </div>
-
 <section class="sports">
-  <h1>رياضات القاعة</h1>
-
+  <h1>Nos Activités</h1>
   <div class="sports-list">
-
-    
-    <div class="sport-item" data-sport="Musculation">
+  <div class="sport-item" data-sport="Musculation">
       <h3>Musculation</h3>
       <div class="info"></div>
       <a href="sports/Musculation.html" class="view-btn">Voir tout</a>
     </div>
-
- 
     <div class="sport-item" data-sport="Full Contact">
       <h3>Full Contact</h3>
       <div class="info"></div>
       <a href="sports/Full Contact.html" class="view-btn">Voir tout</a>
     </div>
-
-  
     <div class="sport-item" data-sport="Gym">
       <h3>Gym</h3>
       <div class="info"></div>
       <a href="sports/Gym.html" class="view-btn">Voir tout</a>
     </div>
-
-  
     <div class="sport-item" data-sport="Aerobic">
       <h3>Aérobic</h3>
       <div class="info"></div>
       <a href="sports/Aerobic.html" class="view-btn">Voir tout</a>
     </div>
-
     <div class="sport-item" data-sport="Taekwondo">
       <h3>Taekwondo</h3>
       <div class="info"></div>
       <a href="sports/Taekwondo.html" class="view-btn">Voir tout</a>
     </div>
-
   </div>
 </section>
-
-
 <script>
-
 const sports = [
   "Musculation",
   "Full Contact",
@@ -111,25 +69,17 @@ const sports = [
   "Aerobic",
   "Taekwondo"
 ];
-
-
 sports.forEach(sport => {
   fetch(`/one-member/${sport}`)
     .then(res => res.json())
     .then(member => {
       const item = document.querySelector(`.sport-item[data-sport="${sport}"]`);
-
       if (!item) return;
-
       let container = item.querySelector(".info");
-
-     
       if (!member) {
         container.innerHTML = `<p>Aucun membre trouvé</p>`;
         return;
       }
-
-    
       container.innerHTML = `
         <p><strong>Nom :</strong> ${member.nom}</p>
         <p><strong>Téléphone :</strong> ${member.telephone}</p>
@@ -138,52 +88,37 @@ sports.forEach(sport => {
       `;
     });
 });
-
-</script>
-
-
-<script>
  const slides = document.querySelectorAll(".slides img");
 let slideIndex = 0;
 let intervalId = null;
-
-
 document.addEventListener("DOMContentLoaded", initializeSlider);
-
 function initializeSlider() {
     if (slides.length > 0) {
         slides[slideIndex].classList.add("displaySlide");
-        intervalId = setInterval(nextSlide, 5000); // 5 seconds
+        intervalId = setInterval(nextSlide, 5000); 
     }
 }
-
 function showSlide(index) {
-
     if (index >= slides.length) {
         slideIndex = 0;
     }
     else if (index < 0) {
         slideIndex = slides.length - 1;
     }
-
     slides.forEach(slide => {
         slide.classList.remove("displaySlide");
     });
-
     slides[slideIndex].classList.add("displaySlide");
 }
-
 function nextSlide() {
     slideIndex++;
     showSlide(slideIndex);
 }
-
 function prevSlide() {
   clearInterval(intervalId)
     slideIndex--;
     showSlide(slideIndex);
 }
 </script>
-
 </body>
 </html>
