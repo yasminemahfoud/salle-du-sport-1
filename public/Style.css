@@ -4,8 +4,9 @@
     h1 {
       margin-top: 20px;
      text-align: center;
+     font-family: 'Cairo', sans-serif;
+     font-size: 36px;
     }
-
     .main-content {
       margin-top: 60px;
     }
@@ -15,7 +16,6 @@
       margin:  auto;
       position: relative;
     }
-
     .slides {
       display: flex;
       transition: transform 0.5s ease-in-out;
@@ -59,10 +59,13 @@
 }
 img.displaySlide {
     display: block;
-    animation-name: fade;
+    animation-name: animation;
     animation-duration: 1.5s;
 }
-
+@keyframes animation {
+  from {opacity: .5}
+  to {opacity: 1}
+}
 .slider button {
     position: absolute;
     top: 50%;
@@ -74,20 +77,13 @@ img.displaySlide {
     padding: 10px;
     cursor: pointer;
 }
-
 .prev {
     left: 0;
 }
-
 .next {
     right: 0;
 }
-@keyframes fade {
-  from {opacity: .5}
-  to {opacity: 1}
-}
-
-    .caption {
+  .caption {
       position: absolute;
       bottom: 15px;
       left: 50%;
@@ -98,14 +94,11 @@ img.displaySlide {
       border-radius: 10px;
       font-weight: bold;
       text-shadow: 1px 1px 3px rgb(57, 53, 53);
-
     }
      body {
       margin: 0;
      font-family: "Poppins", sans-serif;
        background-color: #f0f0f0;}
-
-  
     nav {
        background-color: rgb(77, 70, 70);
       padding: 10px 20px;
@@ -113,13 +106,11 @@ img.displaySlide {
       align-items: center;
       justify-content: space-between;
     }
-
     .nav-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-
     nav img {
       height: 50px;
       width: auto;
@@ -130,18 +121,14 @@ span {
   color: white;
    font-weight: bold;
 }
-    
-
-    nav a:hover {
+      nav a:hover {
       text-decoration: underline;
       color: yellow;
     }
-
     .main-content {
       text-align: center;
       margin-top: 30px;
     }
-
     .big-logo {
       width: 200px;
       border-radius: 20px;
@@ -150,7 +137,6 @@ span {
       text-align: center;
       margin: 20px;
     }
-
     button {
       background-color: rgb(77, 70, 70);
       color: white;
@@ -160,14 +146,12 @@ span {
       cursor: pointer;
       border-radius: 5px;
     }
-
     button:hover {
       background-color: rgb(77, 70, 70);
     }
       input, select, button {
          margin: 5px;
          padding: 5px; }
-   
     nav a {
        margin: 0 10px;
        color: white;
@@ -181,7 +165,6 @@ span {
     th, td { 
       border: 1px solid ;
        padding: 8px; }
-    
     tr.notification { background-color: red;
        color: white;
         font-weight: bold; }
@@ -192,26 +175,22 @@ span {
     text-decoration: none;
     color: black;
 }
-/* ----- SPORTS SECTION ----- */
 .sports {
   padding: 40px;
   text-align: center;
   font-family: "Cairo", sans-serif;
 }
-
 .sports h1 {
   font-size: 32px;
   margin-bottom: 30px;
   color: #333;
 }
-
 .sports-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 25px;
 }
-
 .sport-item {
   width: 260px;
   background: white;
@@ -220,30 +199,25 @@ span {
   box-shadow: 0 0 10px rgba(0,0,0,0.2);
   transition: 0.3s;
 }
-
 .sport-item:hover {
   transform: translateY(-5px);
 }
-
 .sport-item img {
   width: 100%;
   height: 150px;
   object-fit: cover;
   border-radius: 10px;
 }
-
 .sport-item h3 {
   margin-top: 10px;
   font-size: 20px;
   color: #222;
 }
-
 .sport-item p {
   font-size: 14px;
   color: #666;
   height: 60px;
 }
-
 .view-btn {
   display: block;
   margin-top: 15px;
@@ -254,7 +228,6 @@ span {
   border-radius: 8px;
   transition: 0.2s;
 }
-
 .view-btn:hover {
    background-color: rgb(77, 70, 70);
 }
